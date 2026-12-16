@@ -81,7 +81,8 @@
   }
   .opt:active { transform: scale(.98); }
   .opt.picked { border-color: var(--gold); background: color-mix(in srgb, var(--gold-soft) 45%, var(--card)); }
-  .opt .emo { font-size: 22px; width: 28px; text-align: center; flex: none; }
+  .opt .emo { width: 28px; height: 28px; flex: none; display: flex; align-items: center; justify-content: center; color: var(--gold); }
+  .opt .emo svg { width: 22px; height: 22px; }
   .back { margin-top: auto; padding-top: 22px; align-self: center; background: none; border: 0; color: var(--ink-soft); font: inherit; font-size: 14px; cursor: pointer; }
 
   /* 結果 */
@@ -294,47 +295,50 @@ const RESULTS = {
 // 5 題；每個選項加分給一到兩種類型
 const QUESTIONS = [
   { q: "回頭看 2026，你會怎麼形容？", o: [
-    ["🪫", "一路衝到沒電", { slow: 2 }],
-    ["🎢", "雲霄飛車，起起落落", { present: 1, turn: 1 }],
-    ["🧩", "還在拼，看不出全貌", { explore: 2 }],
-    ["🌧️", "有些事到現在還放不下", { letgo: 2 }],
-    ["👥", "忙著跟人相處，有好有壞", { connect: 1, letgo: 1 }],
-    ["🌻", "整體來說，挺好的", { thanks: 2 }],
+    ["battery", "一路衝到沒電", { slow: 2 }],
+    ["wave", "雲霄飛車，起起落落", { present: 1, turn: 1 }],
+    ["pieces", "還在拼，看不出全貌", { explore: 2 }],
+    ["rain", "有些事到現在還放不下", { letgo: 2 }],
+    ["users", "忙著跟人相處，有好有壞", { connect: 1, letgo: 1 }],
+    ["sun", "整體來說，挺好的", { thanks: 2 }],
   ]},
   { q: "2026 最讓你難忘的是？", o: [
-    ["💼", "忙到沒時間喘氣的那段日子", { slow: 2 }],
-    ["😣", "一件現在想起來還會氣的事", { letgo: 2 }],
-    ["💔", "一段很難熬的低潮", { turn: 2 }],
-    ["🤝", "跟某個人的關係，讓我想了很多", { connect: 2 }],
-    ["🙏", "身邊一直有人挺我", { thanks: 2 }],
-    ["🏆", "終於做到一件想做很久的事", { go: 2 }],
+    ["briefcase", "忙到沒時間喘氣的那段日子", { slow: 2 }],
+    ["frown", "一件現在想起來還會氣的事", { letgo: 2 }],
+    ["heartcrack", "一段很難熬的低潮", { turn: 2 }],
+    ["link", "跟某個人的關係，讓我想了很多", { connect: 2 }],
+    ["heart", "身邊一直有人挺我", { thanks: 2 }],
+    ["trophy", "終於做到一件想做很久的事", { go: 2 }],
   ]},
   { q: "跨年夜，你想怎麼過？", o: [
-    ["🛌", "早早睡，睡飽最重要", { slow: 2 }],
-    ["🎆", "跟朋友一起倒數", { connect: 1, thanks: 1 }],
-    ["📝", "一個人靜靜寫下新年目標", { go: 2 }],
-    ["📱", "隨便啦，滑著手機就過了", { explore: 1, present: 1 }],
-    ["🏠", "回家陪家人吃飯", { thanks: 2 }],
+    ["moon", "早早睡，睡飽最重要", { slow: 2 }],
+    ["sparkles", "跟朋友一起倒數", { connect: 1, thanks: 1 }],
+    ["pen", "一個人靜靜寫下新年目標", { go: 2 }],
+    ["phone", "隨便啦，滑著手機就過了", { explore: 1, present: 1 }],
+    ["home", "回家陪家人吃飯", { thanks: 2 }],
   ]},
   { q: "想到 2027，你的第一個感覺是？", o: [
-    ["😰", "有點怕，不知道會怎樣", { present: 2 }],
-    ["🤷", "還沒想法，走一步算一步", { explore: 2 }],
-    ["😮‍💨", "希望比今年輕鬆一點", { slow: 1, turn: 1 }],
-    ["🫶", "希望多認識一些新朋友", { connect: 2 }],
-    ["🔥", "摩拳擦掌，等不及了", { go: 2 }],
-    ["🙂", "滿期待的，應該會更好", { thanks: 1, turn: 1 }],
+    ["alert", "有點怕，不知道會怎樣", { present: 2 }],
+    ["signpost", "還沒想法，走一步算一步", { explore: 2 }],
+    ["wind", "希望比今年輕鬆一點", { slow: 1, turn: 1 }],
+    ["userplus", "希望多認識一些新朋友", { connect: 2 }],
+    ["flame", "摩拳擦掌，等不及了", { go: 2 }],
+    ["smile", "滿期待的，應該會更好", { thanks: 1, turn: 1 }],
   ]},
   { q: "最想帶進 2027 的一句話？", o: [
-    ["🍵", "「不用急，慢慢來」", { slow: 2 }],
-    ["🌤️", "「別擔心，會過去的」", { present: 2 }],
-    ["🧭", "「試試看，路是走出來的」", { explore: 2 }],
-    ["🍃", "「算了，放過自己吧」", { letgo: 2 }],
-    ["🔄", "「換個角度，海闊天空」", { turn: 2 }],
-    ["🤝", "「謝謝一路有你」", { thanks: 2 }],
-    ["✨", "「放手去做吧」", { go: 2 }],
-    ["🌱", "「多交朋友，路會更寬」", { connect: 2 }],
+    ["cup", "「不用急，慢慢來」", { slow: 2 }],
+    ["cloudsun", "「別擔心，會過去的」", { present: 2 }],
+    ["compass", "「試試看，路是走出來的」", { explore: 2 }],
+    ["leaf", "「算了，放過自己吧」", { letgo: 2 }],
+    ["refresh", "「換個角度，海闊天空」", { turn: 2 }],
+    ["heart", "「謝謝一路有你」", { thanks: 2 }],
+    ["send", "「放手去做吧」", { go: 2 }],
+    ["sprout", "「多交朋友，路會更寬」", { connect: 2 }],
   ]},
 ];
+
+// 選項小圖示：金色線條（24×24，stroke），取代彩色表情符號，色調跟頁面一致
+const ICONS = {"battery": "<rect x=\"2\" y=\"7\" width=\"17\" height=\"10\" rx=\"2\"/><path d=\"M22 11v2\"/><path d=\"M6 11v2\"/>", "wave": "<path d=\"M22 12h-4l-3 9L9 3l-3 9H2\"/>", "pieces": "<rect x=\"3\" y=\"3\" width=\"7\" height=\"7\" rx=\"1.5\"/><rect x=\"14\" y=\"3\" width=\"7\" height=\"7\" rx=\"1.5\"/><rect x=\"3\" y=\"14\" width=\"7\" height=\"7\" rx=\"1.5\"/><path d=\"M14 17.5h7\"/><path d=\"M17.5 14v7\"/>", "rain": "<path d=\"M4 14.9A7 7 0 1 1 15.7 8h1.8a4.5 4.5 0 0 1 2.5 8.2\"/><path d=\"M16 14v6\"/><path d=\"M8 14v6\"/><path d=\"M12 16v6\"/>", "users": "<circle cx=\"9\" cy=\"7\" r=\"4\"/><path d=\"M3 21v-2a4 4 0 0 1 4-4h4a4 4 0 0 1 4 4v2\"/><path d=\"M16 3.1a4 4 0 0 1 0 7.8\"/><path d=\"M21 21v-2a4 4 0 0 0-3-3.9\"/>", "sun": "<circle cx=\"12\" cy=\"12\" r=\"4\"/><path d=\"M12 2v2\"/><path d=\"M12 20v2\"/><path d=\"M4.9 4.9l1.4 1.4\"/><path d=\"M17.7 17.7l1.4 1.4\"/><path d=\"M2 12h2\"/><path d=\"M20 12h2\"/><path d=\"M6.3 17.7l-1.4 1.4\"/><path d=\"M19.1 4.9l-1.4 1.4\"/>", "briefcase": "<rect x=\"2\" y=\"7\" width=\"20\" height=\"14\" rx=\"2\"/><path d=\"M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16\"/>", "frown": "<circle cx=\"12\" cy=\"12\" r=\"10\"/><path d=\"M16 16s-1.5-2-4-2-4 2-4 2\"/><path d=\"M9 9h.01\"/><path d=\"M15 9h.01\"/>", "heartcrack": "<path d=\"M19 14c1.5-1.5 3-3.2 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.8 0-3 .5-4.5 2-1.5-1.5-2.7-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4 3 5.5l7 7Z\"/><path d=\"M12 5l-2 4 4 3-2 4\"/>", "link": "<path d=\"M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7\"/><path d=\"M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7\"/>", "heart": "<path d=\"M19 14c1.5-1.5 3-3.2 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.8 0-3 .5-4.5 2-1.5-1.5-2.7-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4 3 5.5l7 7Z\"/>", "trophy": "<path d=\"M6 9H4.5a2.5 2.5 0 0 1 0-5H6\"/><path d=\"M18 9h1.5a2.5 2.5 0 0 0 0-5H18\"/><path d=\"M4 22h16\"/><path d=\"M10 14.7V17c0 .6-.5 1-1 1.2C7.8 18.8 7 20.2 7 22\"/><path d=\"M14 14.7V17c0 .6.5 1 1 1.2 1.2.6 2 2 2 3.8\"/><path d=\"M18 2H6v7a6 6 0 0 0 12 0V2Z\"/>", "moon": "<path d=\"M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z\"/>", "sparkles": "<path d=\"M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9Z\"/><path d=\"M19 3v4\"/><path d=\"M17 5h4\"/><path d=\"M5 17v4\"/><path d=\"M3 19h4\"/>", "pen": "<path d=\"M12 20h9\"/><path d=\"M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z\"/>", "phone": "<rect x=\"5\" y=\"2\" width=\"14\" height=\"20\" rx=\"2\"/><path d=\"M12 18h.01\"/>", "home": "<path d=\"M3 10l9-7 9 7v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2Z\"/><path d=\"M9 22V12h6v10\"/>", "alert": "<circle cx=\"12\" cy=\"12\" r=\"10\"/><path d=\"M12 8v4\"/><path d=\"M12 16h.01\"/>", "signpost": "<path d=\"M12 13v8\"/><path d=\"M12 3v3\"/><path d=\"M4 6h13l3 3.5-3 3.5H4Z\"/>", "wind": "<path d=\"M17.7 7.7a2.5 2.5 0 1 1 1.8 4.3H2\"/><path d=\"M9.6 4.6A2 2 0 1 1 11 8H2\"/><path d=\"M12.6 19.4A2 2 0 1 0 14 16H2\"/>", "userplus": "<circle cx=\"9\" cy=\"7\" r=\"4\"/><path d=\"M2 21v-2a4 4 0 0 1 4-4h6a4 4 0 0 1 4 4v2\"/><path d=\"M19 8v6\"/><path d=\"M16 11h6\"/>", "flame": "<path d=\"M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.4-.5-2-1-3-1.1-2.1-.2-4 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.2.4-2.3 1-3.3.3 1.6 1.5 2.8 2.5 2.8Z\"/>", "smile": "<circle cx=\"12\" cy=\"12\" r=\"10\"/><path d=\"M8 14s1.5 2 4 2 4-2 4-2\"/><path d=\"M9 9h.01\"/><path d=\"M15 9h.01\"/>", "cup": "<path d=\"M17 8h1a4 4 0 1 1 0 8h-1\"/><path d=\"M3 8h14v9a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4Z\"/><path d=\"M6 2v2\"/><path d=\"M10 2v2\"/><path d=\"M14 2v2\"/>", "cloudsun": "<path d=\"M12 2v2\"/><path d=\"M4.9 4.9l1.4 1.4\"/><path d=\"M20 12h2\"/><path d=\"M19.1 4.9l-1.4 1.4\"/><path d=\"M15.9 13.1A4 4 0 0 0 8.4 10.5\"/><path d=\"M13 22H7a5 5 0 1 1 4.9-6H13a3 3 0 0 1 0 6Z\"/>", "compass": "<circle cx=\"12\" cy=\"12\" r=\"10\"/><path d=\"M16.2 7.8l-2.1 6.4-6.4 2.1 2.1-6.4Z\"/>", "leaf": "<path d=\"M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.5 19 2c1 2 2 4.2 2 8 0 5.5-4.8 10-10 10Z\"/><path d=\"M2 21c0-3 1.9-5.4 5.2-6.1 2.5-.5 4.8-2 5.8-3.9\"/>", "refresh": "<path d=\"M3 12a9 9 0 0 1 15-6.7L21 8\"/><path d=\"M21 3v5h-5\"/><path d=\"M21 12a9 9 0 0 1-15 6.7L3 16\"/><path d=\"M8 16H3v5\"/>", "send": "<path d=\"M22 2L11 13\"/><path d=\"M22 2l-7 20-4-9-9-4Z\"/>", "sprout": "<path d=\"M7 20h10\"/><path d=\"M10 20c5.5-2.5.8-6.4 3-10\"/><path d=\"M9.5 9.4c1.1.8 1.8 2.2 2.3 3.7-2 .4-3.5.4-4.8-.3-1.2-.6-2.3-1.9-3-4.2 2.8-.5 4.4 0 5.5.8Z\"/><path d=\"M14.1 6a7 7 0 0 0-1.1 4c1.9-.1 3.3-.6 4.3-1.4 1-1 1.6-2.3 1.7-4.6-2.7.1-4 1-4.9 2Z\"/>"};
 
 const $ = (id) => document.getElementById(id);
 let answers = [], step = 0, state = null, qi = 0, firstQi = 0;
@@ -353,7 +357,7 @@ function renderQuestion() {
   item.o.forEach(([emo, text, score], i) => {
     const b = document.createElement("button");
     b.className = "opt" + (answers[step] === i ? " picked" : "");
-    b.innerHTML = `<span class="emo">${emo}</span><span>${text}</span>`;
+    b.innerHTML = `<span class="emo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICONS[emo]}</svg></span><span>${text}</span>`;
     b.onclick = () => pick(i, b);
     $("opts").appendChild(b);
   });
