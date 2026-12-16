@@ -114,12 +114,26 @@
   .follow { text-align: center; font-size: 14px; color: var(--ink-soft); line-height: 1.8; }
   .follow a { color: var(--gold); font-weight: 700; text-decoration: none; }
 
+  /* 填名字 */
+  #named { justify-content: center; text-align: center; gap: 18px; }
+  #named .lotus { width: 48px; height: 48px; }
+  #named h2 { font-size: 26px; line-height: 1.5; font-weight: 700; }
+  #named .sub { color: var(--ink-soft); font-size: 14.5px; line-height: 1.8; margin-top: -6px; }
+  #whoin { font: inherit; font-family: "SignKai", "Noto Serif TC", serif; font-size: 22px; text-align: center; color: var(--ink);
+    background: var(--card); border: 1.5px solid var(--line); border-radius: 16px; padding: 14px 16px; outline: none; width: 100%; }
+  #whoin:focus { border-color: var(--gold); }
+  #whoin::placeholder { color: var(--ink-soft); opacity: .6; font-family: "Noto Sans TC", sans-serif; font-size: 16px; }
+  #named .skip { background: none; border: 0; font: inherit; font-size: 14px; color: var(--ink-soft); cursor: pointer; padding: 6px; }
+  #named .privacy { font-size: 12px; color: var(--ink-soft); opacity: .8; line-height: 1.6; }
+  .sign { font-family: "SignKai", "Noto Serif TC", serif; color: var(--gold); font-size: 19px; text-align: right; margin-top: 14px; padding-right: 6px; }
+  .sign:empty { display: none; }
+
   /* 分享圖 */
   #share { gap: 14px; text-align: center; }
   #share img { width: 100%; border-radius: 16px; box-shadow: var(--shadow); }
   #share p { color: var(--ink-soft); font-size: 14px; line-height: 1.7; }
   footer { text-align: center; font-size: 11.5px; color: var(--ink-soft); padding-top: 18px; line-height: 1.7; }
-  body:has(#intro.on) .brand, body:has(#quiz.on) .brand, body:has(#intro.on) .f-src, body:has(#quiz.on) .f-src { display: none; }
+  body:has(#intro.on) .brand, body:has(#quiz.on) .brand, body:has(#named.on) .brand, body:has(#intro.on) .f-src, body:has(#quiz.on) .f-src, body:has(#named.on) .f-src { display: none; }
   .toast { position: fixed; left: 50%; bottom: 32px; transform: translate(-50%, 20px); background: var(--ink); color: var(--card); font-size: 14px; padding: 10px 18px; border-radius: 999px; opacity: 0; pointer-events: none; transition: opacity .25s, transform .25s; z-index: 9; white-space: nowrap; }
   .toast.on { opacity: 1; transform: translate(-50%, 0); }
   .igbtn { display: flex; align-items: center; justify-content: center; gap: 8px; text-decoration: none; background: var(--gold); color: var(--card); font-size: 15.5px; }
@@ -154,12 +168,26 @@
     <button class="back" id="back">← 上一題</button>
   </section>
 
+  <section id="named" class="screen">
+    <svg class="lotus" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true">
+      <path d="M32 12c6 7 6 19 0 28-6-9-6-21 0-28Z"/><path d="M32 40c-4-9-12-14-21-13 1 9 9 15 21 13Z"/>
+      <path d="M32 40c4-9 12-14 21-13-1 9-9 15-21 13Z"/><path d="M14 46c10 3 26 3 36 0"/>
+    </svg>
+    <h2 class="serif">這句話，要送給誰？</h2>
+    <p class="sub">寫下你的名字或暱稱<br>會簽在你的 2027 圖卡上</p>
+    <input id="whoin" maxlength="10" autocomplete="off" enterkeyhint="done" placeholder="例如：小明（最多 10 個字）">
+    <button class="btn" id="whogo">看我的 2027 關鍵字</button>
+    <button class="skip" id="whoskip">不用了，直接看結果</button>
+    <p class="privacy">名字只留在你的手機上，不會傳到任何地方</p>
+  </section>
+
   <section id="result" class="screen">
     <div class="tag" id="rtag">你的 2027 關鍵字</div>
     <div class="rtitle serif" id="rtitle"></div>
     <div class="quote">
       <div class="qbody serif" id="qbody"></div>
       <div class="qsrc" id="qsrc"></div>
+      <div class="sign" id="sign"></div>
     </div>
     <div class="note" id="note"></div>
     <button class="btn" id="makecard">存成限動圖</button>
@@ -341,7 +369,7 @@ const QUESTIONS = [
 const ICONS = {"battery": "<rect x=\"2\" y=\"7\" width=\"17\" height=\"10\" rx=\"2\"/><path d=\"M22 11v2\"/><path d=\"M6 11v2\"/>", "wave": "<path d=\"M22 12h-4l-3 9L9 3l-3 9H2\"/>", "pieces": "<rect x=\"3\" y=\"3\" width=\"7\" height=\"7\" rx=\"1.5\"/><rect x=\"14\" y=\"3\" width=\"7\" height=\"7\" rx=\"1.5\"/><rect x=\"3\" y=\"14\" width=\"7\" height=\"7\" rx=\"1.5\"/><path d=\"M14 17.5h7\"/><path d=\"M17.5 14v7\"/>", "rain": "<path d=\"M4 14.9A7 7 0 1 1 15.7 8h1.8a4.5 4.5 0 0 1 2.5 8.2\"/><path d=\"M16 14v6\"/><path d=\"M8 14v6\"/><path d=\"M12 16v6\"/>", "users": "<circle cx=\"9\" cy=\"7\" r=\"4\"/><path d=\"M3 21v-2a4 4 0 0 1 4-4h4a4 4 0 0 1 4 4v2\"/><path d=\"M16 3.1a4 4 0 0 1 0 7.8\"/><path d=\"M21 21v-2a4 4 0 0 0-3-3.9\"/>", "sun": "<circle cx=\"12\" cy=\"12\" r=\"4\"/><path d=\"M12 2v2\"/><path d=\"M12 20v2\"/><path d=\"M4.9 4.9l1.4 1.4\"/><path d=\"M17.7 17.7l1.4 1.4\"/><path d=\"M2 12h2\"/><path d=\"M20 12h2\"/><path d=\"M6.3 17.7l-1.4 1.4\"/><path d=\"M19.1 4.9l-1.4 1.4\"/>", "briefcase": "<rect x=\"2\" y=\"7\" width=\"20\" height=\"14\" rx=\"2\"/><path d=\"M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16\"/>", "frown": "<circle cx=\"12\" cy=\"12\" r=\"10\"/><path d=\"M16 16s-1.5-2-4-2-4 2-4 2\"/><path d=\"M9 9h.01\"/><path d=\"M15 9h.01\"/>", "heartcrack": "<path d=\"M19 14c1.5-1.5 3-3.2 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.8 0-3 .5-4.5 2-1.5-1.5-2.7-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4 3 5.5l7 7Z\"/><path d=\"M12 5l-2 4 4 3-2 4\"/>", "link": "<path d=\"M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7\"/><path d=\"M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7\"/>", "heart": "<path d=\"M19 14c1.5-1.5 3-3.2 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.8 0-3 .5-4.5 2-1.5-1.5-2.7-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4 3 5.5l7 7Z\"/>", "trophy": "<path d=\"M6 9H4.5a2.5 2.5 0 0 1 0-5H6\"/><path d=\"M18 9h1.5a2.5 2.5 0 0 0 0-5H18\"/><path d=\"M4 22h16\"/><path d=\"M10 14.7V17c0 .6-.5 1-1 1.2C7.8 18.8 7 20.2 7 22\"/><path d=\"M14 14.7V17c0 .6.5 1 1 1.2 1.2.6 2 2 2 3.8\"/><path d=\"M18 2H6v7a6 6 0 0 0 12 0V2Z\"/>", "moon": "<path d=\"M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z\"/>", "sparkles": "<path d=\"M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9Z\"/><path d=\"M19 3v4\"/><path d=\"M17 5h4\"/><path d=\"M5 17v4\"/><path d=\"M3 19h4\"/>", "pen": "<path d=\"M12 20h9\"/><path d=\"M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z\"/>", "phone": "<rect x=\"5\" y=\"2\" width=\"14\" height=\"20\" rx=\"2\"/><path d=\"M12 18h.01\"/>", "home": "<path d=\"M3 10l9-7 9 7v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2Z\"/><path d=\"M9 22V12h6v10\"/>", "alert": "<circle cx=\"12\" cy=\"12\" r=\"10\"/><path d=\"M12 8v4\"/><path d=\"M12 16h.01\"/>", "signpost": "<path d=\"M12 13v8\"/><path d=\"M12 3v3\"/><path d=\"M4 6h13l3 3.5-3 3.5H4Z\"/>", "wind": "<path d=\"M17.7 7.7a2.5 2.5 0 1 1 1.8 4.3H2\"/><path d=\"M9.6 4.6A2 2 0 1 1 11 8H2\"/><path d=\"M12.6 19.4A2 2 0 1 0 14 16H2\"/>", "userplus": "<circle cx=\"9\" cy=\"7\" r=\"4\"/><path d=\"M2 21v-2a4 4 0 0 1 4-4h6a4 4 0 0 1 4 4v2\"/><path d=\"M19 8v6\"/><path d=\"M16 11h6\"/>", "flame": "<path d=\"M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.4-.5-2-1-3-1.1-2.1-.2-4 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.2.4-2.3 1-3.3.3 1.6 1.5 2.8 2.5 2.8Z\"/>", "smile": "<circle cx=\"12\" cy=\"12\" r=\"10\"/><path d=\"M8 14s1.5 2 4 2 4-2 4-2\"/><path d=\"M9 9h.01\"/><path d=\"M15 9h.01\"/>", "cup": "<path d=\"M17 8h1a4 4 0 1 1 0 8h-1\"/><path d=\"M3 8h14v9a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4Z\"/><path d=\"M6 2v2\"/><path d=\"M10 2v2\"/><path d=\"M14 2v2\"/>", "cloudsun": "<path d=\"M12 2v2\"/><path d=\"M4.9 4.9l1.4 1.4\"/><path d=\"M20 12h2\"/><path d=\"M19.1 4.9l-1.4 1.4\"/><path d=\"M15.9 13.1A4 4 0 0 0 8.4 10.5\"/><path d=\"M13 22H7a5 5 0 1 1 4.9-6H13a3 3 0 0 1 0 6Z\"/>", "compass": "<circle cx=\"12\" cy=\"12\" r=\"10\"/><path d=\"M16.2 7.8l-2.1 6.4-6.4 2.1 2.1-6.4Z\"/>", "leaf": "<path d=\"M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.5 19 2c1 2 2 4.2 2 8 0 5.5-4.8 10-10 10Z\"/><path d=\"M2 21c0-3 1.9-5.4 5.2-6.1 2.5-.5 4.8-2 5.8-3.9\"/>", "refresh": "<path d=\"M3 12a9 9 0 0 1 15-6.7L21 8\"/><path d=\"M21 3v5h-5\"/><path d=\"M21 12a9 9 0 0 1-15 6.7L3 16\"/><path d=\"M8 16H3v5\"/>", "send": "<path d=\"M22 2L11 13\"/><path d=\"M22 2l-7 20-4-9-9-4Z\"/>", "sprout": "<path d=\"M7 20h10\"/><path d=\"M10 20c5.5-2.5.8-6.4 3-10\"/><path d=\"M9.5 9.4c1.1.8 1.8 2.2 2.3 3.7-2 .4-3.5.4-4.8-.3-1.2-.6-2.3-1.9-3-4.2 2.8-.5 4.4 0 5.5.8Z\"/><path d=\"M14.1 6a7 7 0 0 0-1.1 4c1.9-.1 3.3-.6 4.3-1.4 1-1 1.6-2.3 1.7-4.6-2.7.1-4 1-4.9 2Z\"/>"};
 
 const $ = (id) => document.getElementById(id);
-let answers = [], step = 0, state = null, qi = 0, firstQi = 0;
+let answers = [], step = 0, state = null, qi = 0, firstQi = 0, who = "";
 
 function show(id) {
   document.querySelectorAll(".screen").forEach((s) => s.classList.toggle("on", s.id === id));
@@ -383,9 +411,36 @@ function finish() {
   const lastPick = Object.keys(QUESTIONS[QUESTIONS.length - 1].o[answers[4]][2])[0];
   state = tied.includes(lastPick) ? lastPick : tied[Math.floor(Math.random() * tied.length)];
   qi = firstQi = Math.floor(Math.random() * 3);
+  // 先問名字（可跳過），再看結果
+  $("whoin").value = who;
+  show("named");
+}
+
+function goResult(name) {
+  who = (name || "").replace(/\s+/g, " ").trim().slice(0, 10);
+  loadSign();
   renderResult();
   show("result");
 }
+// 手寫感簽名字體（霞鶩文楷）：整套 13MB 太大，只向 Google Fonts 要名字用到的幾個字（約 5KB）
+let signReady = Promise.resolve();
+function loadSign() {
+  if (!who) return signReady;
+  const txt = `── 送給 的 2027${who}例如小明`;
+  signReady = (async () => {
+    try {
+      const css = await (await fetch(`https://fonts.googleapis.com/css2?family=LXGW+WenKai+TC&text=${encodeURIComponent(txt)}`)).text();
+      const m = css.match(/url\((https:[^)]+)\)/);
+      if (!m) return;
+      const f = new FontFace("SignKai", `url(${m[1]})`);
+      await f.load(); document.fonts.add(f);
+    } catch (e) {}
+  })();
+  return signReady;
+}
+$("whogo").onclick = () => goResult($("whoin").value);
+$("whoskip").onclick = () => goResult("");
+$("whoin").onkeydown = (e) => { if (e.key === "Enter" && !e.isComposing) { e.preventDefault(); goResult($("whoin").value); } };
 
 // 「《星雲日記4》p068 如何自處」→「《星雲日記4》p068〈如何自處〉」
 function fmtSrc(s) { return s.replace(/(生活應用篇|宗門思想篇) /, " ").replace(/ (\S+)$/, "〈$1〉"); }
@@ -393,7 +448,8 @@ function fmtSrc(s) { return s.replace(/(生活應用篇|宗門思想篇) /, " ")
 const SAVE_KEY = "fayu2027";
 function renderResult() {
   const r = RESULTS[state], q = r.quotes[qi];
-  try { sessionStorage.setItem(SAVE_KEY, JSON.stringify({ state, qi, firstQi })); } catch (e) {}
+  try { sessionStorage.setItem(SAVE_KEY, JSON.stringify({ state, qi, firstQi, who })); } catch (e) {}
+  $("sign").textContent = who ? `── 送給 ${who}` : "";
   $("rtitle").textContent = `「${q.k}」`;
   $("rtag").textContent = qi === firstQi ? "你的 2027 關鍵字" : "再送你一個";
   $("qbody").innerHTML = q.t.split("\n").map((line) =>
@@ -459,7 +515,9 @@ function wrapLines(ctx, text, maxWidth) {
 
 async function makeCard() {
   const r = RESULTS[state], q = r.quotes[qi];
-  await Promise.all([document.fonts.load('700 60px "Noto Serif TC"'), document.fonts.load('500 40px "Noto Sans TC"')]).catch(() => {});
+  const signTxt = who ? `── 送給 ${who}` : "";
+  await Promise.all([document.fonts.load('700 60px "Noto Serif TC"'), document.fonts.load('500 40px "Noto Sans TC"'),
+    signTxt ? signReady : null]).catch(() => {});
   const W = 1080, H = 1920, c = document.createElement("canvas");
   c.width = W; c.height = H;
   const x = c.getContext("2d");
@@ -515,6 +573,17 @@ async function makeCard() {
   x.fillText(src, ix + ic + gap, iy + 1);
   x.textAlign = "center"; x.textBaseline = "alphabetic";
 
+  // 手寫感簽名：出處膠囊下方靠右，像在卡片上落款
+  if (signTxt) {
+    let ss = 56;
+    x.font = `400 ${ss}px "SignKai", "Noto Serif TC", serif`;
+    while (x.measureText(signTxt).width > 760 && ss > 36) { ss -= 2; x.font = `400 ${ss}px "SignKai", "Noto Serif TC", serif`; }
+    const sy = Math.min(by + bh + 130, H - 340);
+    x.textAlign = "right"; x.fillStyle = "#e0b465";
+    x.fillText(signTxt, W - 140, sy);
+    x.textAlign = "center";
+  }
+
   // 底部帳號：IG 小圖示＋「佛光山 @fgs_ig」，整組置中
   const acct = "佛光山 @fgs_ig", igS = 38, igGap = 14, igY = H - 230;
   x.font = '500 34px "Noto Sans TC", sans-serif';
@@ -560,7 +629,7 @@ $("sharebtn").onclick = async () => {
 // 分享或切換 App 回來時頁面若重新載入，直接回到剛才的結果（只存在這個分頁，關掉就沒了）
 try {
   const saved = JSON.parse(sessionStorage.getItem(SAVE_KEY) || "null");
-  if (saved && RESULTS[saved.state]) { ({ state, qi, firstQi } = saved); renderResult(); show("result"); }
+  if (saved && RESULTS[saved.state]) { ({ state, qi, firstQi } = saved); who = saved.who || ""; loadSign(); renderResult(); show("result"); }
 } catch (e) {}
 $("makecard").onclick = makeCard;
 $("backresult").onclick = () => show("result");
